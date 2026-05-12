@@ -1,162 +1,55 @@
-# Manucci Advogados - Business Development Platform
+# Manucci Advogados — Controle Local de Propostas Comerciais
 
-Uma plataforma completa de Business Development para escritórios de advocacia, desenvolvida em React com funcionalidades avançadas de gestão de clientes, propostas, prospects e cross-selling.
+Aplicação interna, leve e autônoma para acompanhar propostas comerciais do Manucci Advogados. O sistema usa um servidor local em Node.js e grava a base em `data/propostas.json`, permitindo que a pasta seja sincronizada pelo OneDrive/SharePoint corporativo.
 
-## 🚀 Funcionalidades
+## Como rodar
 
-### 📊 Dashboard Executivo
-- KPIs em tempo real (Propostas, Taxa de Conversão, Prospects, Receita)
-- Gráficos interativos com Recharts
-- Oportunidades recentes com ações diretas
-
-### 📋 Gestão de Propostas Comerciais
-- Lista completa de propostas com status
-- Formulário de cadastro de novas propostas
-- Relatórios de efetividade
-- Exportação para Excel
-
-### 👥 Gestão de Prospects
-- Pipeline completo de captação
-- Controle de status e próximas ações
-- Dados de contato e valor potencial
-- Exportação para Excel
-
-### 📅 Reuniões de Captação
-- Agenda completa de reuniões
-- Controle de tipos (Captação, Follow-up, Apresentação)
-- Status de realização
-- Exportação para Excel
-
-### 🏢 Gestão de Clientes
-- Base completa de clientes
-- Filtros por segmento, nacionalidade
-- Áreas jurídicas atendidas
-- Dados financeiros e operacionais
-
-### 🔄 Matriz Cross Selling
-- Análise de oportunidades por cliente
-- Potencial classificado (Alto/Médio/Baixo)
-- Valores estimados e prazos
-- Exportação para Excel
-
-### 📡 Radar de Oportunidades
-- Monitoramento de mercado
-- Gatilhos específicos por empresa
-- Probabilidades e valores estimados
-- Fontes de informação
-
-### 👨‍💼 Gestão de Sócios
-- Performance individual
-- Métricas de receita e clientes
-- Informações de contato
-
-### 📈 Relatórios e Analytics
-- Relatórios por status
-- Performance por sócio
-- Métricas consolidadas
-
-## 🛠️ Tecnologias Utilizadas
-
-- **React 18** - Framework principal
-- **Tailwind CSS** - Estilização
-- **Recharts** - Gráficos interativos
-- **XLSX** - Exportação para Excel
-- **Vite** - Build tool
-- **JavaScript ES6+** - Linguagem
-
-## 📦 Instalação
-
-1. **Clone o repositório:**
-```bash
-git clone <url-do-repositorio>
-cd manucci-bd
-```
-
-2. **Instale as dependências:**
 ```bash
 npm install
-# ou
-pnpm install
+npm start
 ```
 
-3. **Execute o projeto:**
-```bash
-npm run dev
-# ou
-pnpm dev
+Depois acesse:
+
+```text
+http://localhost:3000
 ```
 
-4. **Acesse no navegador:**
-```
-http://localhost:5173
-```
+No Windows, os usuários podem executar `abrir-sistema.bat`, que instala dependências, abre o navegador e inicia o servidor local.
 
-## 🔐 Login de Demonstração
+## Estrutura principal
 
-Para acessar a plataforma, use qualquer email e senha válidos:
-- **Email:** qualquer email válido (ex: admin@test.com)
-- **Senha:** qualquer senha (ex: 123456)
-
-## 📁 Estrutura do Projeto
-
-```
-src/
-├── App.jsx          # Componente principal com todas as funcionalidades
-├── App.css          # Estilos específicos
-├── index.css        # Estilos globais com Tailwind
-├── main.jsx         # Ponto de entrada da aplicação
-└── assets/          # Recursos estáticos
+```text
+server.js              # Backend local, APIs, backups e lock de gravação
+public/                # Frontend HTML/CSS/JS sem CDN
+data/propostas.json    # Base principal de propostas
+backups/               # Backups automáticos antes de alterações
+INSTRUCOES.md          # Guia em linguagem não técnica para uso interno
+abrir-sistema.bat      # Atalho de abertura para Windows
 ```
 
-## 🎨 Design e UX
+## Funcionalidades
 
-- **Interface moderna** com tons de azul e roxo
-- **Layout responsivo** para desktop e mobile
-- **Navegação intuitiva** com sidebar
-- **Componentes reutilizáveis**
-- **Feedback visual** para ações do usuário
+- Dashboard executivo com cards de total, valor, status, pendências, alertas 30+ dias e última atualização.
+- Filtros por busca geral, status, captador, confiança, período e ordenação.
+- Tabela de propostas com detalhes, edição, histórico e atualização da data de última alteração.
+- Importação de relatórios JSON gerados pelo Claude, com validação e prévia antes de aplicar.
+- Deduplicação por `emailId`, `threadId`, combinação aproximada de cliente/objeto/data e similaridade textual.
+- Merge preservando histórico, sem apagar campos preenchidos por campos vazios.
+- Marcação de conflitos e baixa confiança como pendência de validação.
+- Histórico de importações.
+- Exportação CSV compatível com Excel PT-BR, exportação JSON completa e impressão/PDF.
+- Backups automáticos antes de cada escrita.
+- Lock simples em `data/propostas.lock` e verificação de alteração externa antes de salvar.
 
-## 📊 Dados Simulados
+## Uso com OneDrive/SharePoint
 
-A aplicação inclui dados simulados realistas:
-- **24 propostas** com diferentes status
-- **156 prospects** em vários estágios
-- **5 clientes** com dados completos
-- **Valores** de R$ 30k a R$ 500k
-- **Métricas** de performance
+Coloque a pasta do projeto, ou ao menos `data` e `backups`, em local sincronizado pelo OneDrive/SharePoint corporativo. Compartilhe apenas com pessoas autorizadas.
 
-## 🔧 Funcionalidades Técnicas
+> Importante: `propostas.json` é um arquivo local, não um banco de dados multiusuário. Evite edições simultâneas. Se outro usuário alterou a base, clique em **Recarregar base** antes de salvar.
 
-### Exportação Excel
-Todas as listas podem ser exportadas para Excel usando a biblioteca XLSX.
+## Recuperação de backup
 
-### Formulários Funcionais
-Todos os modais de cadastro são funcionais com validação básica.
+Os backups são criados em `backups/propostas-backup-YYYYMMDD-HHmmss.json`. Para restaurar, feche o sistema, copie o backup desejado, renomeie para `propostas.json` e substitua `data/propostas.json`.
 
-### Gráficos Interativos
-Dashboard com gráficos de pizza, linha e barras usando Recharts.
-
-### Filtros Dinâmicos
-Filtros funcionais em todas as listas de dados.
-
-## 🚀 Build para Produção
-
-```bash
-npm run build
-# ou
-pnpm build
-```
-
-Os arquivos otimizados serão gerados na pasta `dist/`.
-
-## 📝 Licença
-
-Este projeto foi desenvolvido para o Manucci Advogados como uma solução personalizada de Business Development.
-
-## 🤝 Suporte
-
-Para suporte técnico ou dúvidas sobre a plataforma, entre em contato com a equipe de desenvolvimento.
-
----
-
-**Desenvolvido com ❤️ para Manucci Advogados**
+Consulte `INSTRUCOES.md` para o passo a passo não técnico.
