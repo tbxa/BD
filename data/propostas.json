@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "ultimaGravacao": "2026-05-12T09:00:00.000Z",
+  "configuracao": {
+    "statusDisponiveis": [
+      "Proposta enviada",
+      "Em negociação",
+      "Aguardando retorno",
+      "Revisão solicitada",
+      "Aceita",
+      "Recusada",
+      "Cancelada",
+      "Substituída",
+      "A confirmar"
+    ],
+    "confiancas": ["Alto", "Médio", "Baixo"],
+    "aviso": "Evite edições simultâneas na pasta sincronizada do OneDrive/SharePoint. Recarregue antes de salvar caso outro usuário tenha alterado a base."
+  },
+  "propostas": [
+    {
+      "id": "prop-demo-001",
+      "cliente": "TechStart Inovação Ltda.",
+      "captador": "Dra. Maria Santos",
+      "status": "Em negociação",
+      "objeto": "Assessoria tributária para expansão internacional e estruturação de operações digitais.",
+      "valor": "R$ 85.000,00",
+      "valorNumerico": 85000,
+      "dataEnvio": "2026-03-20",
+      "comentarios": "Cliente solicitou reunião com área fiscal para fechamento de escopo.",
+      "emailId": "outlook-demo-001",
+      "threadId": "thread-demo-001",
+      "ultimaAtualizacao": "2026-03-25",
+      "fonte": "Relatório gerado pelo Claude a partir de e-mails Outlook",
+      "confianca": "Alto",
+      "auditoria": "E-mail analisado em demonstração; dados fictícios.",
+      "historicoAtualizacoes": [
+        {
+          "dataHora": "2026-03-25T14:30:00.000Z",
+          "origem": "Importação inicial",
+          "alteracoes": ["criação"]
+        }
+      ],
+      "pendente": false,
+      "motivoPendencia": ""
+    },
+    {
+      "id": "prop-demo-002",
+      "cliente": "Farmacêutica Nacional S.A.",
+      "captador": "Dr. João Silva",
+      "status": "Aguardando retorno",
+      "objeto": "Consultoria regulatória para registro de novos medicamentos perante autoridade sanitária.",
+      "valor": "R$ 120.000,00",
+      "valorNumerico": 120000,
+      "dataEnvio": "2026-04-02",
+      "comentarios": "Aguardando retorno do diretor jurídico após envio da proposta revisada.",
+      "emailId": "outlook-demo-002",
+      "threadId": "thread-demo-002",
+      "ultimaAtualizacao": "2026-04-05",
+      "fonte": "Relatório gerado pelo Claude a partir de e-mails Outlook",
+      "confianca": "Médio",
+      "auditoria": "Dados fictícios para demonstração.",
+      "historicoAtualizacoes": [
+        {
+          "dataHora": "2026-04-05T11:00:00.000Z",
+          "origem": "Edição manual",
+          "alteracoes": ["status", "comentarios"]
+        }
+      ],
+      "pendente": false,
+      "motivoPendencia": ""
+    },
+    {
+      "id": "prop-demo-003",
+      "cliente": "Construtora Horizonte Ltda.",
+      "captador": "Dra. Ana Lima",
+      "status": "Proposta enviada",
+      "objeto": "Atuação contenciosa estratégica em litígio societário e medidas urgentes.",
+      "valor": "R$ 210.000,00",
+      "valorNumerico": 210000,
+      "dataEnvio": "2026-05-03",
+      "comentarios": "Proposta enviada para validação interna do cliente.",
+      "emailId": "outlook-demo-003",
+      "threadId": "thread-demo-003",
+      "ultimaAtualizacao": "2026-05-04",
+      "fonte": "Relatório gerado pelo Claude a partir de e-mails Outlook",
+      "confianca": "Alto",
+      "auditoria": "Dados fictícios para demonstração.",
+      "historicoAtualizacoes": [
+        {
+          "dataHora": "2026-05-04T09:10:00.000Z",
+          "origem": "Importação inicial",
+          "alteracoes": ["criação"]
+        }
+      ],
+      "pendente": false,
+      "motivoPendencia": ""
+    },
+    {
+      "id": "prop-demo-004",
+      "cliente": "Investimentos Global LLC",
+      "captador": "Dr. Carlos Lima",
+      "status": "A confirmar",
+      "objeto": "",
+      "valor": "R$ 0,00",
+      "valorNumerico": 0,
+      "dataEnvio": "2026-05-08",
+      "comentarios": "Registro incompleto importado para revisão antes de contato com o cliente.",
+      "emailId": "outlook-demo-004",
+      "threadId": "thread-demo-004",
+      "ultimaAtualizacao": "2026-05-08",
+      "fonte": "Relatório gerado pelo Claude a partir de e-mails Outlook",
+      "confianca": "Baixo",
+      "auditoria": "Dados fictícios para demonstração.",
+      "historicoAtualizacoes": [
+        {
+          "dataHora": "2026-05-08T16:40:00.000Z",
+          "origem": "Importação para revisão",
+          "alteracoes": ["criação pendente"]
+        }
+      ],
+      "pendente": true,
+      "motivoPendencia": "objeto ausente; valor não informado ou inválido; confiança baixa"
+    }
+  ],
+  "importacoes": [
+    {
+      "dataHora": "2026-05-08T16:40:00.000Z",
+      "fonte": "Relatório gerado pelo Claude a partir de e-mails Outlook",
+      "periodoAnalisado": {
+        "dataInicial": "2026-03-01",
+        "dataFinal": "2026-05-08"
+      },
+      "estatisticas": {
+        "novo": 3,
+        "atualizar": 1,
+        "sem alteração": 0,
+        "duplicata": 0,
+        "revisar": 1,
+        "erro": 0
+      },
+      "aplicado": {
+        "novo": 3,
+        "atualizar": 0,
+        "revisar": 1,
+        "ignorado": 0
+      }
+    }
+  ],
+  "logs": [
+    {
+      "dataHora": "2026-05-12T09:00:00.000Z",
+      "acao": "Base demonstrativa criada",
+      "usuario": "Sistema"
+    }
+  ]
+}

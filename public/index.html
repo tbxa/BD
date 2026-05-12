@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manucci Advogados | Controle de Propostas</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Manucci Advogados · Sistema interno confidencial</p>
+        <h1>Controle de Propostas Comerciais</h1>
+        <p class="subtitle">Dashboard local com base JSON em pasta sincronizada pelo OneDrive/SharePoint corporativo.</p>
+      </div>
+      <div class="metadata">
+        <span id="serverStatus">Conectando...</span>
+        <span id="lastWrite">Última gravação: --</span>
+        <span id="fileStamp">Versão do arquivo: --</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="notice">
+        <strong>Governança e confidencialidade.</strong> Este sistema contém informações comerciais confidenciais. Compartilhe a pasta apenas com pessoas autorizadas e evite edições simultâneas.
+        <button id="reloadBtn" type="button">Recarregar base</button>
+        <button id="unlockBtn" type="button" class="secondary">Desbloquear lock antigo</button>
+      </section>
+
+      <section id="summaryCards" class="cards" aria-label="Resumo executivo"></section>
+
+      <section class="panel alert-panel">
+        <div class="panel-title">
+          <h2>Alertas de acompanhamento 30+ dias</h2>
+          <span id="alertCount" class="pill">0</span>
+        </div>
+        <div id="alertsList" class="stack empty">Nenhum alerta encontrado.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Filtros e exportações</h2>
+          <div class="actions">
+            <button id="exportCsvBtn" type="button">Exportar CSV</button>
+            <button id="exportJsonBtn" type="button">Exportar JSON</button>
+            <button id="printBtn" type="button">Imprimir/PDF</button>
+          </div>
+        </div>
+        <div class="filters">
+          <label>Busca geral<input id="searchFilter" type="search" placeholder="cliente, objeto, comentários..." /></label>
+          <label>Status<select id="statusFilter"><option value="">Todos</option></select></label>
+          <label>Captador<select id="captadorFilter"><option value="">Todos</option></select></label>
+          <label>Confiança<select id="confidenceFilter"><option value="">Todas</option></select></label>
+          <label>Data inicial<input id="startDateFilter" type="date" /></label>
+          <label>Data final<input id="endDateFilter" type="date" /></label>
+          <label>Ordenar por<select id="sortFilter">
+            <option value="ultimaAtualizacao-desc">Última atualização ↓</option>
+            <option value="dataEnvio-desc">Data de envio ↓</option>
+            <option value="valorNumerico-desc">Valor ↓</option>
+            <option value="cliente-asc">Cliente A-Z</option>
+          </select></label>
+        </div>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-title">
+          <h2>Propostas</h2>
+          <span id="visibleCount" class="pill">0 registros</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th><th>Captador</th><th>Status</th><th>Objeto da Proposta</th><th>Valor</th><th>Data de Envio</th><th>Comentários</th><th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="proposalTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <section class="panel">
+          <div class="panel-title"><h2>Importar relatório JSON</h2><span id="importBadge" class="pill">Aguardando validação</span></div>
+          <textarea id="importText" spellcheck="false" placeholder='Cole aqui o JSON gerado pelo Claude a partir dos e-mails do Outlook'></textarea>
+          <div class="actions">
+            <button id="validateImportBtn" type="button">Validar</button>
+            <button id="applyImportBtn" type="button" disabled>Aplicar importação</button>
+          </div>
+          <div id="importPreview" class="preview empty">A prévia aparecerá aqui.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title"><h2>Pendências e histórico</h2></div>
+          <h3>Itens pendentes de validação</h3>
+          <div id="pendingList" class="stack empty">Nenhuma pendência.</div>
+          <h3>Histórico de importações</h3>
+          <div id="importHistory" class="stack empty">Nenhuma importação registrada.</div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="detailsModal">
+      <article class="modal-card">
+        <button class="close" data-close type="button">×</button>
+        <h2>Detalhes da proposta</h2>
+        <div id="detailsContent"></div>
+      </article>
+    </dialog>
+
+    <dialog id="editModal">
+      <article class="modal-card">
+        <button class="close" data-close type="button">×</button>
+        <h2>Editar proposta</h2>
+        <form id="editForm" class="form-grid"></form>
+      </article>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
